@@ -1,0 +1,28 @@
+<nav class="fixed w-full top-0 z-50 px-4 py-4 md:px-8">
+    <div class="max-w-6xl mx-auto glass-card rounded-full px-6 py-3 flex justify-between items-center border border-white/40 shadow-xl">
+        <a href="#home" class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-galaxy-dark to-miku-dark glitch">
+            <span data-en="Takayuki" data-jp="タカユキ">Takayuki</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm font-bold">
+            <a href="#home" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Home" data-jp="ホーム">Home</a>
+            <a href="#projects" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Works" data-jp="プロジェクト">Works</a>
+            <a href="#lab" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Labs" data-jp="研究所">Labs</a>
+            <a href="#logs" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Logs" data-jp="ログ">Logs</a>
+            <a href="#certificates" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Awards" data-jp="実績">Awards</a>
+            <a href="#about" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="About" data-jp="私について">About</a>
+            <a href="#contact" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Contact" data-jp="連絡先">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="window.toggleSudo()" class="hidden text-white md:block bg-slate-100 dark:bg-slate-800 p-2 rounded-full hover:scale-110 transition-transform text-xs font-mono" title="Access Sudo Mode">
+                _sudo
+            </button>
+            <button id="darkModeToggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                <i class="fas fa-sun text-yellow-400 hidden dark:block"></i>
+                <i class="fas fa-moon text-slate-600 block dark:hidden"></i>
+            </button>
+            <button onclick="window.toggleLanguage()" id="langBtn" class="bg-slate-900 text-white px-5 py-2 rounded-full font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">
+                Switch to JP
+            </button>
+        </div>
+    </div>
+</nav>

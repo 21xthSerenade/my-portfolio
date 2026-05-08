@@ -1,0 +1,356 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom Colors */
+  --color-galaxy-light: #dbeafe;
+  --color-galaxy: #3b82f6;
+  --color-galaxy-dark: #1d4ed8;
+  --color-miku-light: #a4e8e0;
+  --color-miku: #39c5bb;
+  --color-miku-dark: #2ba39b;
+  --color-matrix: #00ff41;
+  --color-matrix-dark: #003b00;
+
+  /* Custom Fonts */
+  --font-sans: 'Outfit', 'Montserrat', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* Custom Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-scroll: scroll 40s linear infinite;
+  --animate-scroll-reverse: scroll-reverse 40s linear infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-wave-move: wave-move 3s linear infinite;
+  --animate-glitch: glitch 1s linear infinite;
+
+  /* Custom Keyframes */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes scroll-reverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes wave-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+}
+
+:root {
+  /* Light Mode (Hatsune Miku Soft Gradient) */
+  --bg-color-1: var(--color-miku-light); /* #a4e8e0 */
+  --bg-color-2: #e0f2fe;
+  --bg-color-3: var(--color-galaxy-light); /* #dbeafe */
+  --text-main: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.4);
+  --card-border: rgba(255, 255, 255, 0.5);
+}
+
+/* Dark Mode (Red Team Stealth) */
+html.dark {
+  --bg-color-1: #020617; /* Slate 950 */
+  --bg-color-2: #0f172a; /* Slate 900 */
+  --bg-color-3: #020617;
+  --text-main: #f1f5f9;
+  --card-bg: rgba(15, 23, 42, 0.6);
+  --card-border: rgba(57, 197, 187, 0.2);
+}
+
+/* Global Dark Mode Fix */
+html.dark, html.dark body {
+    background-color: #020617 !important;
+}
+
+body {
+    /* Pake variabel biar bisa berubah otomatis */
+    background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 50%, var(--bg-color-3) 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    transition: background 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Biar glass-card ngikutin mode tanpa merusak matrix mode */
+.glass-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    backdrop-filter: blur(15px);
+    transition: all 0.4s ease;
+}
+
+/* Tetap pertahankan matrix mode lu yang unik */
+body.matrix-mode {
+    background: #000000 !important;
+    color: var(--color-matrix) !important;
+}
+
+/* Cursor Glow Effect */
+.cursor-glow {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.matrix-mode .cursor-glow {
+    background: radial-gradient(circle at var(--cursor-x) var(--cursor-y), rgba(0, 255, 65, 0.2) 0%, transparent 40%);
+}
+
+/* Glitch Text */
+.glitch:hover {
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+    text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9;
+}
+
+/* Particles Background */
+.stars {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) infinite ease-in-out;
+}
+.matrix-mode .star { background: #00ff41; box-shadow: 0 0 5px #00ff41; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(59, 130, 246, 0.05);
+    transition: all 0.4s ease;
+}
+
+.matrix-mode .glass-card {
+    background: rgba(0, 59, 0, 0.2);
+    border-color: #00ff41;
+    color: #00ff41;
+}
+
+/* Triangle pointing Bottom-Left */
+.triangle-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.triangle-bg {
+    clip-path: circle(100% 0, 100% 100%, 0 100%); 
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(57, 197, 187, 0.2));
+    backdrop-filter: blur(10px);
+    position: absolute;
+    transform: scale(1.1) translate(-10px, 10px);
+    z-index: 1;
+    filter: drop-shadow(-15px 15px 25px rgba(59, 130, 246, 0.2));
+}
+
+.triangle-img {
+    clip-path: circle(100% 0, 100% 100%, 0 100%);
+    position: relative;
+    z-index: 2;
+    object-fit: cover;
+}
+
+.timeline-container {
+    position: relative;
+    padding-left: 32px;
+}
+.timeline-line {
+    width: 2px;
+    background: linear-gradient(to bottom, #3b82f6, #39c5bb, #94a3b8);
+    position: absolute;
+    left: 5px;
+    top: 8px;
+    bottom: 8px;
+}
+.timeline-item {
+    position: relative;
+    padding-bottom: 48px;
+}
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+.timeline-dot {
+    width: 14px;
+    height: 14px;
+    background: #94a3b8; 
+    border: 3px solid white;
+    border-radius: 50%;
+    position: absolute;
+    left: -33px; 
+    top: 5px;
+    box-shadow: 0 0 12px rgba(148, 163, 184, 0.4);
+    z-index: 10;
+}
+.timeline-dot.active {
+    background: #39c5bb; 
+    box-shadow: 0 0 12px rgba(57, 197, 187, 0.8);
+    animation: pulse-active 2s infinite;
+}
+
+@keyframes pulse-active {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57, 197, 187, 0.7); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(57, 197, 187, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(57, 197, 187, 0); }
+}
+
+/* Music Visualizer Bars */
+.vis-bar {
+    width: 3px; height: 5px; background: #39c5bb;
+    transition: height 0.2s ease;
+}
+.playing .vis-bar { animation: vis-jump 0.5s ease-in-out infinite alternate; }
+@keyframes vis-jump { 0% { height: 5px; } 100% { height: 20px; } }
+
+/* Marquee Improvements */
+.marquee-container {
+    display: flex;
+    width: max-content;
+}
+.marquee-row {
+    display: flex;
+    gap: 4rem;
+    padding-right: 4rem;
+    flex-shrink: 0;
+    align-items: center;
+}
+.marquee-item {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem; 
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.icon-wrap {
+    width: 1.25rem; 
+    height: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.icon-wrap svg, .icon-wrap i {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+    display: block;
+}
+
+.tilt-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Biar bouncy tapi enteng */
+}
+
+.tilt-card:hover {
+    transform: translateY(-8px) scale(1.01); /* Cuma naik dikit & zoom tipis, anti-lag */
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+}
+
+@keyframes gradient-move {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.animate-gradient {
+    animation: gradient-move 3s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+::-webkit-scrollbar-thumb:hover { background: #39c5bb; }
+
+/* Taruh di paling bawah main.css */
+.dark .text-slate-600, 
+.dark .text-slate-500,
+.dark .text-slate-400 {
+    color: #94a3b8 !important; /* Slate 400 */
+}
+
+/* Dark Mode Typography Fix */
+.dark h1, .dark h2, .dark h3, .dark .text-slate-900 {
+    color: #ffffff !important;
+}
+
+/* Tambahan buat tombol Journey biar ga silau */
+.dark .bg-white\/80 {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Teks Timeline Title (Default Light Mode = Gelap) */
+.timeline-title {
+    color: #1e293b !important; /* Slate 800 */
+}
+
+/* Teks Timeline Title (Dark Mode = Terang) */
+html.dark .timeline-title {
+    color: #f1f5f9 !important; /* Slate 100 */
+}
+
+/* =========================================
+   GLOBAL DARK MODE OVERRIDES (JALUR KASAR)
+   ========================================= */
+
+/* --- LOGS TITLE --- */
+.log-title {
+    color: #0f172a !important; /* Slate 900 (Light Mode) */
+}
+html.dark .log-title {
+    color: #f1f5f9 !important; /* Slate 100 (Dark Mode) */
+}
+
+/* --- CONTACT INPUTS --- */
+.contact-input {
+    background-color: rgba(255, 255, 255, 0.7) !important; /* Putih transparan */
+    border-color: #cbd5e1 !important; /* Slate 300 */
+    color: #0f172a !important; /* Teks item */
+}
+.contact-input::placeholder {
+    color: #64748b !important; /* Slate 500 */
+}
+
+/* Contact Inputs saat Dark Mode */
+html.dark .contact-input {
+    background-color: rgba(15, 23, 42, 0.5) !important; /* Slate 900 transparan */
+    border-color: rgba(51, 65, 85, 0.5) !important; /* Slate 700 transparan */
+    color: #ffffff !important; /* Teks putih */
+}
+html.dark .contact-input::placeholder {
+    color: #94a3b8 !important; /* Slate 400 */
+}

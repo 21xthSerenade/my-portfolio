@@ -1,0 +1,15 @@
+<div class="fixed bottom-6 right-6 z-[100]">
+    <div class="glass-card rounded-full p-2 pr-6 flex items-center gap-4 shadow-2xl border border-white" id="playerNode">
+        <button id="playBtn" onclick="window.toggleMusic()" class="w-10 h-10 rounded-full bg-gradient-to-tr from-galaxy to-miku text-white flex items-center justify-center shadow-md"><i class="fas fa-play" id="playIcon"></i></button>
+        <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold text-gray-800">Hatsune Miku - Rolling Girl.mp3</span>
+                <div class="flex items-end gap-1 h-2" id="visualizer">
+                    <div class="vis-bar"></div><div class="vis-bar" style="animation-delay: 0.2s"></div><div class="vis-bar" style="animation-delay: 0.4s"></div>
+                </div>
+            </div>
+            <span class="text-[8px] text-gray-400 font-mono tracking-tighter">ENCRYPTED_SIGNAL</span>
+        </div>
+        <audio id="bgMusic" loop><source src="https://soundcloud.com/hatsune_uke/hatsune-miku-rolling-girl?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" type="audio/mpeg"></audio>
+    </div>
+</div>

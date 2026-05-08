@@ -1,0 +1,70 @@
+<section id="logs" class="py-24">
+    <div class="text-center mb-16">
+        <h2 class="text-4xl font-black text-slate-900 tracking-tighter glitch" data-en="System Logs" data-jp="システムログ">System Logs</h2>
+        <p class="text-slate-500 font-medium" data-en="Field notes, system architectures, and security write-ups." data-jp="現場の記録、システムアーキテクチャ、セキュリティ。">Field notes, system architectures, and security write-ups.</p>
+    </div>
+    
+    <div class="max-w-4xl mx-auto space-y-4">
+        
+        <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-galaxy transition-all duration-300 hover:shadow-lg">
+            <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                <span class="font-bold log-title text-lg group-hover:text-galaxy transition-colors">NET_LOG_01: Yamaha NVR510 Diagnostic & Firmware Recovery</span>
+                <i class="fas fa-chevron-down text-galaxy transition-transform duration-300 transform"></i>
+            </button>
+            <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                <p class="mb-3 leading-relaxed">Documenting the reverse-engineering of fatal error codes on a Yamaha NVR510 enterprise router. Utilized a Kali Linux environment to intercept network packets, bypass the locked management interface, and force-flash a stable recovery firmware to restore routing capabilities.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Networking]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Kali_Linux]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Hardware_Hacking]</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-miku transition-all duration-300 hover:shadow-lg">
+            <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                <span class="font-bold log-title text-lg group-hover:text-miku transition-colors">SYS_LOG_02: Cloud-Native AOSP Compilation via Crave.io</span>
+                <i class="fas fa-chevron-down text-miku transition-transform duration-300 transform"></i>
+            </button>
+            <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                <p class="mb-3 leading-relaxed">Establishing a highly optimized, automated build pipeline for custom Android ROMs including LineageOS and PixelOS, alongside TWRP recovery images. Leveraged Crave.io's cloud infrastructure to drastically reduce source tree compilation times while maintaining a strict, debloated system architecture.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[AOSP]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Crave.io]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Custom_ROM]</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-slate-800 transition-all duration-300 hover:shadow-lg">
+            <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                <span class="font-bold log-title text-lg group-hover:text-slate-900 transition-colors">OS_LOG_03: Ghost Spectre Telemetry Stripping & Environment Hardening</span>
+                <i class="fas fa-chevron-down text-slate-800 transition-transform duration-300 transform"></i>
+            </button>
+            <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                <p class="mb-3 leading-relaxed">A deep dive into stripping native telemetry and bloatware from proprietary operating systems using Ghost Spectre configurations. Engineered a secure, low-latency dual-boot architecture combining a hardened Windows environment for specific workflows with Kali Linux for isolated penetration testing sandboxes.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[OS_Modding]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[OPSEC]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Kali_Linux]</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-matrix transition-all duration-300 hover:shadow-lg">
+            <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                <span class="font-bold log-title text-lg group-hover:text-matrix transition-colors">SEC_LOG_04: JWT Token Manipulation Assessment</span>
+                <i class="fas fa-chevron-down text-matrix transition-transform duration-300 transform"></i>
+            </button>
+            <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                <p class="mb-3 leading-relaxed">A white-hat vulnerability assessment detailing how improperly signed JSON Web Tokens (JWT) and weak HS256 secrets can be exploited to achieve privilege escalation. The write-up outlines the theoretical forging of admin credentials and provides a robust patching strategy for backend authentication layers.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Infosec]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Red_Team]</span>
+                    <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Web_Sec]</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
